@@ -3,7 +3,8 @@
 "use strict";
 /* ============================================================ QUESTION BANK
    First option is always the correct one; options are shuffled when a game is built.
-   One pool: each game draws a fresh random mix. Covers the Intro to Accounting worksheet and Bottom Line. */
+   One pool: each game draws a fresh random mix. Covers the Intro to Accounting worksheet and Bottom Line.
+   Set 1 = the original questions. Set 2 (v:2) = all-new questions. The host picks Set 1, Set 2, or both mixed. */
 const SKILLS={
  types:{name:"Name That Account",short:"Account types",secs:15,desc:"Asset, liability, equity, revenue, expense, or dividends?",
    tip:"Assets are what the business OWNS (Cash, Equipment, Supplies, Accounts Receivable). Liabilities are what it OWES (Accounts Payable, Notes Payable). Equity is the owners' share (Common Stock, Retained Earnings). Revenue is money EARNED. Expenses are costs of running the business. Dividends are profits paid out to owners."},
@@ -75,7 +76,59 @@ const BANK=[
  {id:"r4",sk:"read",p:"Liabilities $104,000. Assets $94,000. What does that tell an investor?",o:["It owes more than it owns: very risky","It's very safe","It's very profitable","Nothing useful"],x:"When liabilities are bigger than assets, equity is negative. Big red flag."},
  {id:"r5",sk:"read",p:"A company's net loss shrank from $20,000 to $6,000 while revenue doubled. That's a sign it is:",o:["Heading toward a profit","Going out of business","Paying too many dividends","Out of debt"],x:"Growing sales and a shrinking loss usually mean profit is coming."},
  {id:"r6",sk:"read",p:"Which company is LEAST risky to invest in?",o:["Profitable, small loan, keeps most profits","Big revenue, huge loan, big dividends","Losing money, no cash left","Owes more than it owns"],x:"Steady profit and little debt is the safer bet."},
- {id:"r7",sk:"read",p:"Two cafés each have $50,000 revenue. Café A's net income is $10,000. Café B's is $2,000. Which runs more efficiently?",o:["Café A: 20% margin vs. 4%","Café B: lower expenses","They're the same: same revenue","Can't tell without the Balance Sheet"],x:"Café A keeps 20 cents of each dollar; Café B keeps 4 cents."}
+ {id:"r7",sk:"read",p:"Two cafés each have $50,000 revenue. Café A's net income is $10,000. Café B's is $2,000. Which runs more efficiently?",o:["Café A: 20% margin vs. 4%","Café B: lower expenses","They're the same: same revenue","Can't tell without the Balance Sheet"],x:"Café A keeps 20 cents of each dollar; Café B keeps 4 cents."},
+ // ============ SET 2 (v:2): new questions, different shapes: scenarios, "which is NOT", reverse definitions, mini statements
+ // ---- account types
+ {id:"t21",sk:"types",v:2,p:"Which of these is NOT an asset?",o:["Accounts Payable","Cash","Equipment","Accounts Receivable"],x:"Accounts Payable is money you owe, so it's a liability."},
+ {id:"t22",sk:"types",v:2,p:"A bakery buys a new oven. The oven is a(n):",o:["Asset","Expense","Liability","Revenue"],x:"The bakery owns the oven and will use it for years. It's equipment, an asset."},
+ {id:"t23",sk:"types",v:2,p:"A gym takes out a $20,000 bank loan. The loan is a:",o:["Liability (Notes Payable)","Asset","Revenue","Equity account"],x:"A loan has to be paid back, so it's something the gym owes."},
+ {id:"t24",sk:"types",v:2,p:"A barber earns $300 giving haircuts. That $300 is:",o:["Revenue","An asset","Equity","A liability"],x:"Money earned from customers is revenue."},
+ {id:"t25",sk:"types",v:2,p:"The electric bill for the shop is a(n):",o:["Expense","Asset","Liability","Dividend"],x:"Utilities Expense is a cost of running the business."},
+ {id:"t26",sk:"types",v:2,p:"Which of these is NOT an expense?",o:["Dividends","Rent Expense","Wages Expense","Advertising Expense"],x:"Dividends are profits paid to owners. They are not a cost of running the business."},
+ {id:"t27",sk:"types",v:2,p:"The owners put $10,000 of their own money into the business for stock. That's:",o:["Common Stock (equity)","Revenue","Notes Payable","Accounts Receivable"],x:"Money owners invest in exchange for stock is Common Stock, part of equity."},
+ {id:"t28",sk:"types",v:2,p:"Which pair is BOTH liabilities?",o:["Accounts Payable and Notes Payable","Cash and Equipment","Revenue and Expenses","Common Stock and Retained Earnings"],x:"Both are amounts the business owes."},
+ // ---- which statement
+ {id:"w21",sk:"where",v:2,p:"Which account does NOT go on the Balance Sheet?",o:["Rent Expense","Cash","Notes Payable","Common Stock"],x:"Expenses go on the Income Statement."},
+ {id:"w22",sk:"where",v:2,p:"Which account does NOT go on the Income Statement?",o:["Dividends","Sales Revenue","Wages Expense","Utilities Expense"],x:"Dividends go on the Retained Earnings Statement."},
+ {id:"w23",sk:"where",v:2,p:"Accounts Receivable goes on the:",o:["Balance Sheet","Income Statement","Retained Earnings Statement","None of them"],x:"It's an asset, and assets are on the Balance Sheet."},
+ {id:"w24",sk:"where",v:2,p:"Interest Expense goes on the:",o:["Income Statement","Balance Sheet","Retained Earnings Statement","None of them"],x:"Every expense goes on the Income Statement, even interest on a loan."},
+ {id:"w25",sk:"where",v:2,p:"ENDING Retained Earnings goes on the:",o:["Balance Sheet","Income Statement","Bank statement","None of them"],x:"Ending RE is part of equity on the Balance Sheet. The starting amount is on the RE Statement."},
+ {id:"w26",sk:"where",v:2,p:"The Retained Earnings Statement uses which TWO accounts from the list?",o:["Beginning Retained Earnings and Dividends","Cash and Revenue","Rent Expense and Wages Expense","Common Stock and Notes Payable"],x:"Plus the net income you got from the Income Statement."},
+ {id:"w27",sk:"where",v:2,p:"Which statement would show Equipment of $16,000?",o:["Balance Sheet","Income Statement","Retained Earnings Statement","All three"],x:"Equipment is an asset."},
+ // ---- key terms
+ {id:"v21",sk:"vocab",v:2,p:"“What the business owns.” Which word is that?",o:["Assets","Liabilities","Equity","Revenue"],x:"Assets = what it owns."},
+ {id:"v22",sk:"vocab",v:2,p:"“The owners' share of the business.” Which word is that?",o:["Equity","Assets","Expenses","Liabilities"],x:"Equity = Assets − Liabilities."},
+ {id:"v23",sk:"vocab",v:2,p:"“Costs of running the business.” Which word is that?",o:["Expenses","Dividends","Liabilities","Assets"],x:"Wages, rent, supplies, and utilities are expenses."},
+ {id:"v24",sk:"vocab",v:2,p:"Notes Payable is another name for:",o:["A loan the business owes","Money customers owe","Sticky notes in the office","Profit paid to owners"],x:"A note payable is a written promise to pay back a loan."},
+ {id:"v25",sk:"vocab",v:2,p:"The “bottom line” of a business means its:",o:["Net income","Total revenue","Cash","Total assets"],x:"Net income is the last line of the Income Statement."},
+ {id:"v26",sk:"vocab",v:2,p:"A company pays its owners $2,000 of this year's profit. That's a:",o:["Dividend","Wage expense","Liability","Revenue"],x:"Profit paid out to owners is a dividend."},
+ {id:"v27",sk:"vocab",v:2,p:"Which one means money is coming IN later?",o:["Receivable","Payable","Expense","Dividend"],x:"Receive = coming in. Pay = going out."},
+ {id:"v28",sk:"vocab",v:2,p:"If a business's expenses are bigger than its revenue, it has a:",o:["Net loss","Net income","Dividend","Balanced balance sheet"],x:"Spending more than you earn is a net loss."},
+ // ---- the three statements
+ {id:"s21",sk:"stmt",v:2,p:"Put the statements in the order you build them:",o:["Income → Retained Earnings → Balance Sheet","Balance Sheet → Income → Retained Earnings","Retained Earnings → Balance Sheet → Income","Any order works"],x:"Each statement hands a number to the next one."},
+ {id:"s22",sk:"stmt",v:2,p:"Which heading belongs on a Balance Sheet?",o:["December 31","For the Year Ended December 31","For the Month of December","January 1 to December 31"],x:"The Balance Sheet is one single day."},
+ {id:"s23",sk:"stmt",v:2,p:"Your Balance Sheet doesn't balance. The most common mistake is:",o:["Using the starting Retained Earnings instead of the ending","Listing revenue first","Using a calculator","Writing the company name"],x:"The Balance Sheet uses ENDING retained earnings from the RE Statement."},
+ {id:"s24",sk:"stmt",v:2,p:"What number does the Retained Earnings Statement hand to the Balance Sheet?",o:["Ending Retained Earnings","Net Income","Total Revenue","Dividends"],x:"Ending RE goes into equity on the Balance Sheet."},
+ {id:"s25",sk:"stmt",v:2,p:"Which question does the Balance Sheet answer?",o:["What does it own and owe on this day?","Did it make money this year?","How much did it pay in dividends?","How many customers did it have?"],x:"It's a snapshot of assets, liabilities, and equity."},
+ {id:"s26",sk:"stmt",v:2,p:"Equity on the Balance Sheet is made of:",o:["Common Stock + Ending Retained Earnings","Cash + Equipment","Revenue − Expenses","Accounts Payable + Notes Payable"],x:"What the owners put in, plus the profits the business has kept."},
+ {id:"s27",sk:"stmt",v:2,p:"A business had a net LOSS. On the Retained Earnings Statement, you:",o:["Subtract the loss","Add the loss","Skip that line","Move it to the Balance Sheet"],x:"A loss lowers retained earnings, so you subtract it."},
+ // ---- equation math
+ {id:"e21",sk:"eq",v:2,p:"Assets $50,000. Liabilities $15,000. Equity = ?",o:[35000,65000,15000,50000],x:"$50,000 − $15,000 = $35,000."},
+ {id:"e22",sk:"eq",v:2,p:"Liabilities $12,000. Equity $28,000. Assets = ?",o:[40000,16000,28000,12000],x:"$12,000 + $28,000 = $40,000."},
+ {id:"e23",sk:"eq",v:2,p:"Assets $80,000. Equity $60,000. Liabilities = ?",o:[20000,140000,60000,80000],x:"$80,000 − $60,000 = $20,000."},
+ {id:"e24",sk:"eq",v:2,p:"Revenue $25,000. Expenses $18,000. Net income = ?",o:[7000,43000,25000,18000],x:"$25,000 − $18,000 = $7,000."},
+ {id:"e25",sk:"eq",v:2,p:"Beginning RE $10,000. Net income $4,000. Dividends $3,000. Ending RE = ?",o:[11000,17000,9000,14000],x:"$10,000 + $4,000 − $3,000 = $11,000."},
+ {id:"e26",sk:"eq",v:2,p:"Beginning RE $5,000. Net LOSS $2,000. No dividends. Ending RE = ?",o:[3000,7000,5000,2000],x:"$5,000 − $2,000 = $3,000. A loss is subtracted."},
+ {id:"e27",sk:"eq",v:2,p:"Common Stock $10,000. Ending RE $9,000. Total equity = ?",o:[19000,1000,10000,9000],x:"$10,000 + $9,000 = $19,000."},
+ {id:"e28",sk:"eq",v:2,p:"Revenue $30,000. Expenses: wages $12,000, rent $6,000, supplies $2,000. Net income = ?",o:[10000,20000,30000,18000],x:"Expenses total $20,000. $30,000 − $20,000 = $10,000."},
+ // ---- read the books
+ {id:"r21",sk:"read",v:2,p:"Revenue $50,000. Net income $5,000. Profit margin = ?",o:["10%","5%","50%","90%"],x:"$5,000 ÷ $50,000 = 0.10 = 10%."},
+ {id:"r22",sk:"read",v:2,p:"Net income $20,000. Dividends $5,000. What happens to retained earnings?",o:["They go up $15,000","They go down $5,000","They go up $25,000","They stay the same"],x:"$20,000 − $5,000 = $15,000 more kept in the business."},
+ {id:"r23",sk:"read",v:2,p:"Which is the biggest RED FLAG for an investor?",o:["Liabilities bigger than assets","Net income growing","Paying dividends smaller than profit","A small loan getting paid down"],x:"Owing more than you own means equity is negative."},
+ {id:"r24",sk:"read",v:2,p:"Company A: liabilities $80,000, assets $100,000. Company B: liabilities $10,000, assets $100,000. Which has more debt risk?",o:["Company A","Company B","They're the same","Can't tell"],x:"A owes 80% of what it owns. B owes 10%."},
+ {id:"r25",sk:"read",v:2,p:"Net income went from $16,000 to $28,000. As an investor, that's:",o:["A good sign: profit is growing","A bad sign","Not useful information","Only about cash"],x:"Growing profit is what investors want to see."},
+ {id:"r26",sk:"read",v:2,p:"Revenue went UP, but net income went way DOWN. What most likely happened?",o:["Expenses grew faster than revenue","Revenue fell","They paid too many dividends","Assets went down"],x:"If profit fell while sales rose, expenses rose even faster."},
+ {id:"r27",sk:"read",v:2,p:"A company keeps borrowing money just to keep paying dividends. Should you invest?",o:["Probably not: it's paying out money it doesn't have","Yes, dividends are always good","Yes, borrowing is free","It doesn't matter"],x:"Borrowing to pay owners grows debt and shrinks retained earnings."}
 ];
 BANK.forEach(q=>{q.ans=0});
 
@@ -316,15 +369,16 @@ function fitHost(){
 window.addEventListener("resize",()=>{clearTimeout(fitHost.t);fitHost.t=setTimeout(()=>{ZOOM?zoomApp():fitHost()},120)});
 async function hostSetup(){
   const N=await net().catch(()=>null);if(!N)return needSetup();
-  let per=3,mult=1,pen=1000,qset="mix";
+  let per=3,mult=1,pen=1000,qset="new";
   app.innerHTML=`${hdr()}<div class="panel" style="margin-top:0"><h2>Host a class game</h2>
+    <p>Question set:</p><div class="seg" id="qs"><button data-v="orig">Set 1 (first game)</button><button data-v="new" aria-pressed="true">Set 2 (all new)</button><button data-v="mix">Both sets mixed</button></div>
     <p>Questions per round (6 rounds):</p><div class="seg" id="sp"><button data-v="2">2 (12 total)</button><button data-v="3" aria-pressed="true">3 (18 total)</button><button data-v="4">4 (24 total)</button></div>
     <p>Wrong answer:</p><div class="seg" id="pn"><button data-v="0">No penalty</button><button data-v="500">−500</button><button data-v="1000" aria-pressed="true">−1,000</button><button data-v="1500">−1,500</button></div>
     <p>Time:</p><div class="seg" id="st"><button data-v="1" aria-pressed="true">Standard</button><button data-v="1.5">Extra time (+50%)</button><button data-v="2">Double time</button></div>
-    <p class="note">Standard: 20 seconds for most rounds, 25 for Manager's Call, 30 for Read the Survey.</p>
+    <p class="note">Standard: 15 seconds for Name That Account and Where Does It Go, 20 for Know the Words and The Three Statements, 25 for Read the Books, 30 for Equation Check. Every game shuffles the questions, the order, and the answer choices.</p>
     <div class="err" id="er"></div><button class="btn main" id="go">Create game</button></div>`;
   const seg=(id,set)=>$(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$(id).children].forEach(x=>x.setAttribute("aria-pressed",x===b));set(+b.dataset.v)};
-  seg("#sp",v=>per=v);seg("#st",v=>mult=v);seg("#pn",v=>pen=v);
+  seg("#sp",v=>per=v);seg("#st",v=>mult=v);seg("#pn",v=>pen=v);$("#qs").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$("#qs").children].forEach(x=>x.setAttribute("aria-pressed",x===b));qset=b.dataset.v};
   $("#go").onclick=async()=>{
     $("#go").disabled=true;
     try{
