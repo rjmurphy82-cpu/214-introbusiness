@@ -25,6 +25,40 @@ const CONSOLE_STEPS = (name, open, close) => [
   "Open the next round. After the last one, click <b>Show final standings</b>."
 ];
 const HOW = [
+ { id:"acctlive", name:"Accounting Terms Live", unit:"Accounting", href:"/accounting-live/teacher",
+   who:"Everyone, one device each.", go:"Accounting Terms Live",
+   learn:["Account types: asset, liability, equity, revenue, expense, and dividends.","Which statement each account goes on, and how the three statements connect.","The accounting equation and reading the numbers like an investor."],
+   tell:KAHOOT_TELL, strat:KAHOOT_STRAT, steps:KAHOOT_STEPS("Accounting Terms Live"),
+   need:["About 12 to 15 minutes at 3 questions per round."],
+   tip:"Good as a midway check during the Intro to Accounting worksheet, before Bottom Line."},
+ { id:"bline", name:"Bottom Line", unit:"Accounting", href:"/bottom-line/teacher",
+   who:"Groups of 3 (or pairs). Mixed after Round 1 and after Round 2.", go:"Bottom Line",
+   learn:[
+    "The five kinds of accounts and which statement each one goes on.",
+    "Building the Income Statement, the Statement of Retained Earnings, and the Balance Sheet, in that order.",
+    "Reading the statements like an investor: net income, profit margin, dividends vs. earnings, debt, and cash."
+   ],
+   tell:[
+    "Everyone starts with $10,000. Your portfolio is yours and follows you to every new group.",
+    "Build: sort your company's accounts, then build the three statements. Right on the first check earns $300 per step for everyone in the group, then $200, then $100.",
+    "Invest: read all four companies' books, answer two analyst questions ($150 each), and split your money in 10% blocks.",
+    "Market day: each stock moves on what its books showed."
+   ],
+   strat:[
+    "Build in order: net income feeds retained earnings, and ending retained earnings feeds the balance sheet.",
+    "Dividends are not an expense. They go on the Retained Earnings Statement.",
+    "The biggest revenue is not the same as the best company. Look at net income, debt, and dividends.",
+    "If the balance sheet doesn't balance, something upstream is wrong."
+   ],
+   steps:[
+    "Open Bottom Line, pick group size and the minutes for building and investing, then click <b>Create game</b>.",
+    "Students join with the code. Click <b>Teach the intro first</b> to walk the 8 slides, then <b>Make the groups →</b>.",
+    "Click <b>Everyone's seated: start Seed Round →</b>. Use <b>Answer key</b> and <b>+2 minutes</b> as needed.",
+    "Building and investing close on their own when every group is done, or click <b>Close building now</b> / <b>Close investing now</b>.",
+    "Market day, then <b>Portfolios →</b>, then <b>Mix the groups</b>. After Series B, <b>Final results →</b> and <b>Class results</b>."
+   ],
+   need:["About 70 minutes with the default timers, plus 10 minutes for the intro."],
+   tip:"Games last 14 days. If the bell rings, type the code under <b>Resume a game</b> next class."},
  { id:"boss", name:"Boss Moves", unit:"Management", href:"/boss-moves/teacher",
    who:"Pairs, one student per iPad. New partner every round.", go:"Boss Moves",
    learn:[
