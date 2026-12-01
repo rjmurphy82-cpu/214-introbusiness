@@ -35,6 +35,8 @@ One site with every Intro to Business game, laid out like the District 214 Accou
 | `/mgmt-jeopardy/teacher` | Management Jeopardy host screen (board, steals, Daily Doubles, Final Jeopardy; can resume) |
 | `/motivation-live/` | Motivation Live review game (students join with a code) |
 | `/motivation-live/teacher` | Motivation Live host screen |
+| `/accounting-live/` | Accounting Terms Live review game: account types, statements, key terms, the equation, reading the numbers (students join with a code) |
+| `/accounting-live/teacher` | Accounting Terms Live host screen |
 | `/bottom-line/` | Bottom Line intro to accounting game: intro slides, then groups build the three statements and invest across three rounds, mixed twice (students join with a code) |
 | `/bottom-line/teacher` | Bottom Line host screen (can resume a game for 14 days) |
 | `/market-live/` | Market Basics Live review game: stocks, sectors, and basic ratios (students join with a code) |
@@ -72,6 +74,7 @@ Each game's start screen offers **Live in Class** (joins the game you run from i
 | `hire-power/` | Hire Power: the 12 traits, 8 interview steps, the 14 companies (each with 4 jobs, responsibilities, key skills, and candidate backgrounds), the candidate builder, the 5-row rubric, and the hiring engine are all in `data.js`, with the model explained at the top. `hire.js` has the 9-slide deck builder and grader scoring. Runs on `api/live.js` as a 14-day game (`kind: "engagement"`) |
 | `mgmt-jeopardy/` | Management Jeopardy: the 30 clues and Final Jeopardy are at the top of `jeopardy.js` under CLUES. The teacher screen scores everything; a wrong answer picks a random team that hasn't tried the clue to steal. Runs on `api/live.js` (game type `mjep`) |
 | `motivation-live/` | Motivation Live: same engine as Ad Buy Live. The 42 questions (six rounds: intrinsic vs. extrinsic, Maslow, Herzberg, Theory X/Y, motivation data, Manager's Call) are in `live.js` under QUESTION BANK. Runs on `api/live.js` (game type `motive`) |
+| `accounting-live/` | Accounting Terms Live: same engine as Motivation Live. The 50 questions (six rounds: Name That Account, Where Does It Go, Know the Words, The Three Statements, Equation Check, Read the Books) are in `live.js` under QUESTION BANK. Runs on `api/live.js` (game type `acctlive`) |
 | `bottom-line/` | Bottom Line: the four companies, their three years of accounts, each year's market move and reason, the analyst questions, and the intro slides are all in `data.js` (statements, cash, and retained earnings are computed, so every balance sheet balances). `bottom.js` has the screens. Runs on `api/live.js` (game type `bline`, 14-day game) |
 | `market-live/` | Market Basics Live: same engine as Motivation Live. The 52 questions (seven rounds: stock basics, gain and loss math, fund and sector, what's inside each fund, defensive vs. confident, basic ratios, Investor's Call) are in `live.js` under QUESTION BANK. Runs on `api/live.js` (game type `mktlive`) |
 | `keep-the-crew/` | Keep the Crew: the 6 crew members, 7 survey items, 15 moves (with their Hygiene/Motivator and Extrinsic/Intrinsic answers), the 6 monthly events, and the Herzberg engine are all in `data.js`, with the full model explained at the top. Runs on `api/live.js` |

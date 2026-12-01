@@ -25,6 +25,12 @@ const CONSOLE_STEPS = (name, open, close) => [
   "Open the next round. After the last one, click <b>Show final standings</b>."
 ];
 const HOW = [
+ { id:"acctlive", name:"Accounting Terms Live", unit:"Accounting", href:"/accounting-live/teacher",
+   who:"Everyone, one device each.", go:"Accounting Terms Live",
+   learn:["Account types: asset, liability, equity, revenue, expense, and dividends.","Which statement each account goes on, and how the three statements connect.","The accounting equation and reading the numbers like an investor."],
+   tell:KAHOOT_TELL, strat:KAHOOT_STRAT, steps:KAHOOT_STEPS("Accounting Terms Live"),
+   need:["About 12 to 15 minutes at 3 questions per round."],
+   tip:"Good as a midway check during the Intro to Accounting worksheet, before Bottom Line."},
  { id:"bline", name:"Bottom Line", unit:"Accounting", href:"/bottom-line/teacher",
    who:"Groups of 3 (or pairs). Mixed after Round 1 and after Round 2.", go:"Bottom Line",
    learn:[
