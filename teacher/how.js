@@ -55,7 +55,7 @@ const HOW = [
     "Students join with the code. Click <b>Teach the intro first</b> to walk the 8 slides, then <b>Make the groups →</b>.",
     "Click <b>Everyone's seated: start Seed Round →</b>. Use <b>Answer key</b> and <b>+2 minutes</b> as needed.",
     "Building and investing close on their own when every group is done, or click <b>Close building now</b> / <b>Close investing now</b>.",
-    "Market day, then <b>Portfolios →</b>, then <b>Mix the groups</b>. After Series B, <b>Final results →</b> and <b>Class results</b>."
+    "Market day, then <b>Teachable moment →</b>: talk through the lesson while students write their reflection (<b>Show 3 reflections</b> puts a few on the board, no names). Then <b>Portfolios →</b> and <b>Mix the groups</b>.", "After Series B: <b>Final results →</b>, <b>Class results</b>, then <b>Reflections</b> to grade (or <b>Download CSV</b>)."
    ],
    need:["About 70 minutes with the default timers, plus 10 minutes for the intro."],
    tip:"Games last 14 days. If the bell rings, type the code under <b>Resume a game</b> next class."},
