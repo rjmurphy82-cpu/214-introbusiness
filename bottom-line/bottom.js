@@ -116,8 +116,8 @@ function startHost(N, code, meta, state, players) {
 function hostSet(state) { K.stopTick(); H.state = state; H.rq = null; H.N.set("games/" + H.code + "/state", state).catch(() => {}); hostRender(); }
 function hostRender(fromPlayers) {
   const st = H.state;
-  if (fromPlayers && !["lobby", "intro", "seat", "build", "invest"].includes(st.phase)) return;
-  ({ lobby: hostLobby, intro: hostIntro, seat: hostSeat, build: hostBuild, invest: hostInvest, market: hostMarket, results: hostResults, end: hostEnd })[st.phase](fromPlayers);
+  if (fromPlayers && !["lobby", "intro", "seat", "build", "invest", "lesson"].includes(st.phase)) return;
+  ({ lobby: hostLobby, intro: hostIntro, seat: hostSeat, build: hostBuild, invest: hostInvest, market: hostMarket, lesson: hostLesson, results: hostResults, end: hostEnd })[st.phase](fromPlayers);
 }
 function hostLobby() {
   app.innerHTML = K.lobbyHTML(H, "Bottom Line", PATH, `3 investing rounds · groups of ${H.meta.size === 3 ? "3" : "2"} · groups mix after Round 1 and Round 2 · everyone starts with ${money(B.START)}`);
@@ -298,7 +298,51 @@ function hostMarket() {
         <div class="mret">${pct(y.ret)}</div><p>${esc(y.why)}</p><div class="mcls">Class put <b>${Math.round(st.cls[c.id])}%</b> here</div></div>`; }).join("")}</div>
     <div class="revgrid" style="margin-top:12px"><div><div class="skh">Analyst questions</div>${qs.map((q, k) => `<div class="tipline"><b>${esc(q.q)}</b> ${co(q.a()).icon} ${esc(co(q.a()).name)} <small>${((st.log.find(x => x.r === r) || {}).qRight || [])[k] || 0} of ${st.groups.length} groups right</small></div>`).join("")}</div>
       <div><div class="skh">The class kept ${Math.round(st.cash)}% in cash</div><p class="note">Cash is safe, but it doesn't grow.</p></div></div>
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn main" id="nx">Teachable moment →</button></div>`;
+  $("#nx").onclick = () => hostSet({ ...st, phase: "lesson" });
+  K.fit();
+}
+// how the class did this round, for the teachable moment
+function roundStats(st) {
+  const r = st.r, rets = B.COMPANIES.map(c => ({ c, ret: c.years[r].ret })).sort((a, b) => b.ret - a.ret);
+  const best = rets[0], worst = rets[rets.length - 1];
+  const inv = st.inv || [], avg = inv.length ? inv.reduce((t, x) => t + (x.mult - 1), 0) / inv.length : 0;
+  const first = ((st.log || []).find(x => x.r === r) || {}).first || {};
+  const weak = B.STEPS.map(k => ({ k, n: first[k] || 0 })).sort((a, b) => a.n - b.n)[0];
+  return { best, worst, avg, weak, n: st.groups.length };
+}
+function hostLesson(fromPlayers) {
+  const st = H.state, r = st.r, L = B.LESSONS[r], ids = st.groups.flat();
+  const done = ids.filter(p => H.players[p] && H.players[p].rf && H.players[p].rf[r] && H.players[p].rf[r].t).length;
+  if (fromPlayers) { const c = $("#rfc"); if (c) c.textContent = `${done} of ${ids.length} students have reflected`; return; }
+  const S = roundStats(st);
+  app.innerHTML = `<div class="hostbar"><div><div class="kick">Round ${r + 1} of 3 · ${RN(r)} · Teachable moment</div><h2>${esc(L.big)}</h2></div></div>
+    <div class="revgrid lesson"><div>
+      <p class="lead">${esc(L.sub)}</p>
+      <div class="skh">Where it was hiding in the statements</div>
+      <div class="clues">${B.COMPANIES.slice().sort((a, b) => b.years[r].ret - a.years[r].ret).map(c => `<div class="clue ${c.years[r].ret >= 0 ? "up" : "dn"}"><span class="ci">${c.icon}</span><b>${esc(c.name)}</b><em>${pct(c.years[r].ret)}</em><p>${esc(L.clue[c.id])}</p></div>`).join("")}</div>
+      <div class="remember"><b>Remember</b>${esc(L.remember)}</div>
+    </div><div>
+      <div class="skh">How the class did</div>
+      <div class="cstats">
+        <div><span>Class average return</span><b class="${S.avg >= 0 ? "pos" : "neg"}">${pct(S.avg, 1)}</b></div>
+        <div><span>Best possible (all in ${esc(S.best.c.name)})</span><b class="pos">${pct(S.best.ret)}</b></div>
+        <div><span>Class money in ${esc(S.best.c.name)}</span><b>${Math.round(st.cls[S.best.c.id])}%</b></div>
+        <div><span>Class money in ${esc(S.worst.c.name)}</span><b class="${st.cls[S.worst.c.id] >= 20 ? "neg" : ""}">${Math.round(st.cls[S.worst.c.id])}%</b></div>
+        <div class="wide"><span>Toughest build step this round</span><b>${esc(B.STEPNAME[S.weak.k])}</b><small>${S.weak.n} of ${S.n} groups right on the first check</small></div>
+      </div>
+      <div class="skh" style="margin-top:12px">Reflect (on every device)</div>
+      <div class="prompt">${esc(L.prompt)}</div>
+      <p class="note">Students see this checklist and two examples: ${esc(B.STRONG.join(" · "))}.</p>
+      <p class="note" id="rfc">${done} of ${ids.length} students have reflected</p>
+      <div id="rfshow"></div>
+      <div class="row"><button class="btn" id="show">Show 3 reflections (no names)</button></div>
+    </div></div>
     <div class="row" style="justify-content:center;margin-top:14px"><button class="btn main" id="nx">Portfolios →</button></div>`;
+  $("#show").onclick = () => {
+    const rs = K.shuffle(ids.map(p => H.players[p] && H.players[p].rf && H.players[p].rf[r] && H.players[p].rf[r].t).filter(Boolean)).slice(0, 3);
+    $("#rfshow").innerHTML = rs.length ? rs.map(t => `<div class="rfq">“${esc(t)}”</div>`).join("") : `<p class="note">No reflections yet.</p>`;
+  };
   $("#nx").onclick = () => hostSet({ ...st, phase: "results" });
   K.fit();
 }
@@ -339,12 +383,26 @@ function classResults() {
       <div class="skh" style="margin-top:10px">Debrief</div>
       <ol class="debrief"><li>Turbo Tacos had the biggest revenue all three years. Why was it the worst investment?</li><li>PawPal lost money for two years and still won. What did the books show that the losses didn't?</li><li>Sole Revival's revenue went up in Year 3, but its stock fell. What happened on its statements?</li><li>Why do dividends go on the Retained Earnings Statement and not the Income Statement?</li></ol></div>
     <div class="skills"><div class="skh">Final portfolios</div><ol class="stand">${list.map(x => `<li><span>${esc(K.nameOf(H, x.p))}</span><em>${money(x.s)}</em></li>`).join("")}</ol></div></div>
-    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn main" id="pod">Back to Top 5</button><button class="btn" id="csv">Download CSV</button><button class="btn" id="erase">Erase game</button></div></div>`;
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn main" id="pod">Back to Top 5</button><button class="btn" id="rfv">Reflections</button><button class="btn" id="csv">Download CSV (with reflections)</button><button class="btn" id="erase">Erase game</button></div></div>`;
   $("#pod").onclick = () => { H.rq = null; hostEnd(); }; $("#erase").onclick = hostErase;
-  $("#csv").onclick = () => { const rowsC = [["Rank", "Name", "Final portfolio", "Gain"], ...list.map((x, i) => [i + 1, K.nameOf(H, x.p), x.s, x.s - B.START])];
+  $("#rfv").onclick = () => reflectionsView(list);
+  $("#csv").onclick = () => { const rf = (p, r) => ((H.players[p] || {}).rf || {})[r] ? H.players[p].rf[r].t : "";
+    const rowsC = [["Rank", "Name", "Final portfolio", "Gain", "Reflection: Seed Round", "Reflection: Series A", "Reflection: Series B"], ...list.map((x, i) => [i + 1, K.nameOf(H, x.p), x.s, x.s - B.START, rf(x.p, 0), rf(x.p, 1), rf(x.p, 2)])];
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rowsC.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n")], { type: "text/csv" }));
     a.download = `bottom-line-${H.code}.csv`; a.click(); };
   K.fit();
+}
+// every student's three reflections, alphabetical, for grading
+function reflectionsView(list) {
+  const rf = (p, r) => (((H.players[p] || {}).rf || {})[r] || {}).t || "";
+  const ppl = list.map(x => x.p).sort((a, b) => K.nameOf(H, a).localeCompare(K.nameOf(H, b)));
+  const box = document.createElement("div"); box.className = "overlay";
+  box.innerHTML = `<div class="ovin"><div class="row"><div class="kick">Bottom Line · Reflections for grading</div><span style="flex:1"></span><button class="btn" id="pr">Print</button><button class="btn" id="ovx">Close</button></div>
+    <table class="rftab"><thead><tr><th>Name</th>${B.ROUNDS.map(r => `<th>${esc(r.name)}</th>`).join("")}<th>Done</th></tr></thead><tbody>
+    ${ppl.map(p => { const n = [0, 1, 2].filter(r => rf(p, r)).length; return `<tr><td><b>${esc(K.nameOf(H, p))}</b></td>${[0, 1, 2].map(r => `<td>${rf(p, r) ? esc(rf(p, r)) : "<em>missing</em>"}</td>`).join("")}<td class="n">${n}/3</td></tr>`; }).join("")}</tbody></table></div>`;
+  document.body.appendChild(box);
+  box.querySelector("#ovx").onclick = () => box.remove();
+  box.querySelector("#pr").onclick = () => { document.body.classList.add("printrf"); window.print(); setTimeout(() => document.body.classList.remove("printrf"), 500); };
 }
 function cleanupHost() { K.stopTick(); if (H && H.off) H.off(); }
 async function hostErase() { if (!H) return home(); cleanupHost(); try { await H.N.remove("games/" + H.code); } catch (e) {} H = null; home(); }
@@ -356,7 +414,7 @@ async function stuStart() {
   const N = await K.net("blineMock").catch(() => null); if (!N) return K.needSetup(hdr());
   K.joinForm({ N, game: GAME, title: "Bottom Line", sessKey: "blineSession", hdr: hdr(), onJoined: ctx => {
     if (ME && ME.off) ME.off();
-    ME = { N, ...ctx, bk: { ...((ctx.rec && ctx.rec.bk) || {}) }, iv: { ...((ctx.rec && ctx.rec.iv) || {}) }, st: null, rq: null, draft: {}, tab: null, open: null };
+    ME = { N, ...ctx, bk: { ...((ctx.rec && ctx.rec.bk) || {}) }, iv: { ...((ctx.rec && ctx.rec.iv) || {}) }, rf: { ...((ctx.rec && ctx.rec.rf) || {}) }, st: null, rq: null, draft: {}, tab: null, open: null };
     ME.off = N.on(`games/${ctx.code}/state`, s => { if (!ME) return; if (!s) return gameGone(); ME.st = s; stuRender(); });
   } });
 }
@@ -388,6 +446,7 @@ function stuRender() {
   if (st.phase === "build") { M.rec = merged("bk"); return drawBuild(!same); }
   if (st.phase === "invest") { M.rec = merged("iv"); return drawInvest(!same); }
   if (st.phase === "market") return stuMarket();
+  if (st.phase === "lesson") return stuLesson();
   if (st.phase === "results") return stuResults();
 }
 // my record, or my group's newer one from the teacher screen's sync
@@ -541,6 +600,41 @@ function stuMarket() {
     <div class="mkt small">${B.COMPANIES.map(c => { const y = c.years[r], a = inv.al[c.id] || 0;
       return `<div class="mcard ${y.ret >= 0 ? "up" : "dn"} in"><div class="mh"><span>${c.icon}</span><b>${esc(c.name)}</b></div><div class="mret">${pct(y.ret)}</div>
         <div class="mcls">You had <b>${a * 10}%</b> here</div><p>${esc(y.why)}</p></div>`; }).join("")}</div></div>`;
+}
+function stuLesson() {
+  K.stopTick();
+  const M = ME, st = M.st, r = st.r, L = B.LESSONS[r], gi = K.groupOf(st, M.pid), inv = (st.inv || [])[gi] || { al: {}, q: [], qb: 0, mult: 1 };
+  const bres = (st.bres || [])[gi] || {}, S = roundStats(st), myRet = inv.mult - 1;
+  const firstTry = B.STEPS.filter(k => bres[k] && bres[k].ok && bres[k].ch === 1 && !bres[k].sh);
+  const missed = B.STEPS.filter(k => !firstTry.includes(k));
+  const qRight = B.QUESTIONS[r].filter((q, k) => inv.q && inv.q[k] === q.a()).length;
+  const held = B.COMPANIES.map(c => ({ c, a: inv.al[c.id] || 0 })).sort((a, b) => b.a - a.a);
+  const top = held[0], cash = 10 - held.reduce((t, x) => t + x.a, 0);
+  let read;
+  if (!top || !top.a) read = `Your group kept everything in cash. Safe, but the best company returned ${pct(S.best.ret)} this round.`;
+  else if (top.c.id === S.worst.c.id) read = `Most of your money was in ${top.c.name}, the round's worst stock (${pct(S.worst.c.years[r].ret)}). The clue was in its books: ${L.clue[top.c.id]}`;
+  else if (top.c.id === S.best.c.id) read = `Great read. Most of your money was in ${top.c.name}, the round's best stock (${pct(S.best.ret)}). Its books showed it: ${L.clue[top.c.id]}`;
+  else read = `Your biggest bet was ${top.c.name} (${pct(top.c.years[r].ret)}). What its books showed: ${L.clue[top.c.id]}`;
+  const saved = M.rf[r] && M.rf[r].t, draft = M.rfDraft && M.rfDraft[r] != null ? M.rfDraft[r] : (saved || "");
+  app.innerHTML = `<div class="qwrap"><div class="kick">${esc(RN(r))} · Teachable moment</div><h2 class="lbig">${esc(L.big)}</h2>
+    <div class="step"><span>1</span>How your group did</div>
+    <div class="mystats">
+      <div><span>Your return</span><b class="${myRet >= 0 ? "pos" : "neg"}">${pct(myRet, 1)}</b><small>class ${pct(S.avg, 1)} · best ${pct(S.best.ret)}</small></div>
+      <div><span>Built right on 1st check</span><b>${firstTry.length} of 4</b><small>${missed.length ? "Review: " + esc(missed.map(k => B.STEPNAME[k]).join(", ")) : "Perfect books!"}</small></div>
+      <div><span>Analyst questions</span><b>${qRight} of 2</b><small>${cash ? `${cash * 10}% kept in cash` : "fully invested"}</small></div>
+    </div>
+    <div class="fb ${top && top.a && top.c.id === S.worst.c.id ? "no" : ""}"><b>Your read</b>${esc(read)}</div>
+    <div class="remember"><b>Remember</b>${esc(L.remember)}</div>
+    <div class="step"><span>2</span>Reflect</div>
+    <p class="prompt">${esc(L.prompt)}</p>
+    <div class="strong"><b>A strong reflection:</b><ul>${B.STRONG.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    <details class="exs" open><summary>Two examples to work from</summary>${L.examples.map((x, k) => `<div class="ex"><span>Example ${"AB"[k]}</span>${esc(x)}</div>`).join("")}<p class="note">Use your own group's choices and numbers. Don't copy these.</p></details>
+    <textarea class="field rf" id="rf" maxlength="400" rows="4" placeholder="Two or three sentences about YOUR group's choices.">${esc(draft)}</textarea>
+    <div class="row"><button class="btn main" id="sv">${saved ? "Update my reflection" : "Save my reflection"}</button><span class="okk" id="ok">${saved ? "✓ Saved" : ""}</span></div></div>`;
+  $("#rf").oninput = e => { M.rfDraft = M.rfDraft || {}; M.rfDraft[r] = e.target.value; $("#ok").textContent = ""; };
+  $("#sv").onclick = () => { const t = $("#rf").value.trim(); if (t.length < 60) { $("#ok").textContent = "Write a little more first: two or three sentences."; return; }
+    M.rf[r] = { t, at: Date.now() }; M.N.update(`games/${M.code}/players/${M.pid}`, { ["rf/" + r]: M.rf[r] }).catch(() => {});
+    $("#ok").textContent = "✓ Saved"; $("#sv").textContent = "Update my reflection"; K.beep(660, .06); };
 }
 function stuResults() {
   K.stopTick();

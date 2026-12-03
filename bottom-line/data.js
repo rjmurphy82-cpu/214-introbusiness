@@ -158,6 +158,37 @@ window.BOOKS = (function () {
       { q: "Which company has more liabilities than assets?", a: () => ids.filter(id => books(id, 2).liab > books(id, 2).assets)[0], why: "Turbo Tacos owes $104,000 and only has $94,000 in assets. Its equity is negative." } ]
   ];
 
+  // ---------- teachable moment after each round's market day ----------
+  // big: the one idea of the round. clue: where each company's result was hiding in its statements.
+  // remember: the takeaway students carry to the next round. prompt: the reflection question on every device.
+  const STRONG = ["Name a line from a statement (net income, dividends, notes payable…)", "Use at least one real number from the game", "Say what you'll do, or look for, next time"];
+  const LESSONS = [
+    { big: "Revenue is not profit",
+      sub: "Turbo Tacos had the biggest sales of the four and was the worst investment. The answer wasn't on the top line of the Income Statement. It was on the bottom line, and on the Retained Earnings Statement.",
+      clue: { bean: "Net income $17,600 and a small loan getting smaller.", paw: "Expenses were bigger than revenue: a $20,000 net loss.",
+        sole: "Kept 26 cents of every sales dollar. Barely any debt.", taco: "$150,000 in sales, but only $6,000 of net income, and it paid out $20,000 in dividends." },
+      remember: "Start with net income, not revenue. Then check: is it paying out more than it earns?",
+      prompt: "Which line on the statements did your group look at first when you invested? After seeing the results, where will you look first next round?",
+      examples: ["We looked at revenue first and put 50% in Turbo Tacos because it had $150,000 in sales. It dropped 8%. Next round we'll start at net income and check whether dividends are bigger than what the company earned.",
+        "We started with net income. Bean Scene made $17,600 and only had a $5,000 loan, so we put 60% there and it went up 9%. Next time I'll also use profit margin so I can compare a big company to a small one."] },
+    { big: "Look at the trend, not just this year",
+      sub: "PawPal still lost money, and its stock jumped 22%. The loss shrank from $20,000 to $6,000 while revenue more than doubled. Investors buy where a company is going, not just where it is.",
+      clue: { bean: "Net income up 31%. Paid for a new cart with its own cash.", paw: "Still a net loss, but much smaller, and revenue more than doubled.",
+        sole: "Net income jumped from $16,000 to $28,800. Profit margin rose to 32%.", taco: "Net loss, borrowed more, and still paid dividends. Retained earnings hit $0." },
+      remember: "Compare to last year. Is net income getting better or worse? Is debt going up or down?",
+      prompt: "Did your group change how it invested from Round 1? What made you change, or why did you stay the same?",
+      examples: ["We changed. In Round 1 we skipped PawPal because of its net loss. This time we saw the loss shrink from $20,000 to $6,000 while revenue more than doubled, so we put 30% in and it went up 22%.",
+        "We stayed with Bean Scene because its net income grew again and it paid for the new cart with its own cash instead of a loan. Staying worked (+12%), but we missed that PawPal's numbers were getting better."] },
+    { big: "Growth costs money: watch expenses and debt",
+      sub: "Sole Revival's revenue went UP and its stock went DOWN. Maya borrowed $60,000 for a second shop, and the new rent, wages, and interest ate almost all the profit. The Balance Sheet showed the loan; the Income Statement showed the cost.",
+      clue: { bean: "Still profitable, almost no debt, but growth slowed.", paw: "First profit ever: $36,000. Revenue grew much faster than expenses.",
+        sole: "Revenue up, but net income fell from $28,800 to $2,000, and it took on a $60,000 loan.", taco: "Owes $104,000 and owns only $94,000. Liabilities bigger than assets." },
+      remember: "Revenue going up doesn't mean profit goes up. Check expenses, and check liabilities against assets.",
+      prompt: "If you could give one tip to someone reading financial statements for the first time, what would it be? Use something that happened in this game.",
+      examples: ["Check the Balance Sheet, not just sales. Sole Revival's revenue went up, but it borrowed $60,000 and its net income fell to $2,000, so its stock dropped 10%.",
+        "Compare what a company owes to what it owns. Turbo Tacos owed $104,000 and only owned $94,000. That's why it fell 35% even though its revenue was the biggest all game."] }
+  ];
+
   // ---------- intro lesson slides (projector) ----------
   const SLIDES = [
     { k: "Intro to Accounting", h: "Accounting is the language of business", b: ["It records what a business earns, spends, owns, and owes.", "Owners use it to run the business. Banks use it to decide on loans. Investors use it to decide where to put their money.", "Today you're the investors. You'll build the books, read them, and bet on them."] },
@@ -170,5 +201,5 @@ window.BOOKS = (function () {
     { k: "The game", h: "Three investing rounds", b: ["Seed Round, Series A, Series B: one year of results each round.", "1. Build: your group sorts one company's accounts and builds its three statements. Right on the first check earns the most cash.", "2. Invest: read all four companies' statements, answer two analyst questions, and decide where your money goes.", "3. Market day: see what the market did and how your portfolio did.", "New groups after Round 1 and again after Round 2. Your money is yours. It follows you."] }
   ];
 
-  return { START, BONUS, QBONUS, ROUNDS, A, HOME, HOMENAME, COMPANIES, byId, books, FIELDS, STEPS, STEPNAME, parse, checkStatement, checkSort, bonusFor, QUESTIONS, SLIDES };
+  return { START, BONUS, QBONUS, ROUNDS, A, HOME, HOMENAME, COMPANIES, byId, books, FIELDS, STEPS, STEPNAME, parse, checkStatement, checkSort, bonusFor, QUESTIONS, SLIDES, LESSONS, STRONG };
 })();
