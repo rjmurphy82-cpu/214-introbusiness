@@ -169,3 +169,11 @@ textarea.rf{width:100%;font-family:inherit;font-size:17px;line-height:1.4;min-he
 .rftab td em{color:var(--bad)}
 .rftab td.n{text-align:center;font-weight:700}
 @media print{body.printrf > *:not(.overlay){display:none!important} body.printrf .overlay{position:static;background:#fff;padding:0} body.printrf .ovin .row{display:none} body.printrf .rftab{font-size:11px}}
+
+/* contrast: selected buttons stand out in light AND dark mode */
+.srow .sbtn button{color:var(--ink)}
+.srow .sbtn button.on{background:var(--red);border-color:var(--red);color:#fff}
+.tabs button{color:var(--ink)}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.srow.done .sbtn button.on{opacity:1}
+.srow.done{opacity:1}

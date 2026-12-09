@@ -30,3 +30,18 @@
 .pbtn.on{background:var(--dark);color:#fff;border-color:var(--dark)}
 .lead.small{font-size:16px}
 .gtab td b{color:inherit;text-transform:none;letter-spacing:0;font-family:inherit;font-size:inherit;font-weight:700}
+
+/* contrast: readable in light AND dark mode (iPads/Chromebooks set to dark) */
+.gtab tr.best td{background:rgba(30,122,60,.22);color:var(--ink)}
+.gtab tr.best td:first-child b::before{color:var(--good)}
+.gtab td{color:var(--ink)}
+.pbtn{color:var(--ink)}
+.pbtn.on{background:var(--red);border-color:var(--red);color:#fff}
+.ocard{color:var(--ink)}
+.ocard.on{border-color:var(--red);background:var(--paper);box-shadow:0 0 0 3px rgba(193,16,47,.35)}
+.ocard span{color:var(--ink);opacity:.85}
+.crow{color:var(--ink)}
+.crow small{color:var(--muted)}
+.rtab td{color:var(--ink)}
+.mynums{color:var(--ink)}
+.akey div{color:var(--ink)}
