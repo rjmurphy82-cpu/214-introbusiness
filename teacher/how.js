@@ -54,6 +54,35 @@ const HOW = [
    ],
    need:["About 65 minutes with the default timers, plus 10 minutes for the intro."],
    tip:"Do the Intro to Managerial Accounting worksheet first. Its break-even and target profit tables are the same math as the build steps."},
+ { id:"bboss", name:"Break-Even Boss", unit:"Accounting", href:"/break-even-boss/teacher",
+   who:"Groups of 3 (or pairs). Mixed after Round 1 and after Round 2.", go:"Break-Even Boss",
+   learn:[
+    "Turning real bills into monthly fixed costs and per-unit variable costs (per week, per dozen, % fees), and leaving out costs already paid.",
+    "Using contribution margin and break-even to judge marketing, pay plans, and capacity.",
+    "Planning for risk: checking break-even against the low end of a forecast."
+   ],
+   tell:[
+    "Everyone starts at $0. Your total is yours and follows you to every new group.",
+    "Build: sort each cost as variable, fixed, or neither, then run the numbers. Right on the first check earns $200 per step for everyone in the group.",
+    "Decide: price, cost plan, and marketing. Read the forecast: the month may not go the way the middle of the range says.",
+    "Market day: profit or loss goes to everyone in the group. Then write your reflection."
+   ],
+   strat:[
+    "Weekly × 4. Per dozen ÷ 12. A % fee is a % of the price.",
+    "A cost paid last year doesn't belong in this month's break-even.",
+    "Ads are only worth it if the extra customers × contribution margin beat the ad cost.",
+    "If you're full, more customers don't help. Raise the price or add capacity."
+   ],
+   steps:[
+    "Play Price Point first. Then open Break-Even Boss, pick group size and timers, and click <b>Create game</b>.",
+    "Students join with the code. <b>Teach the intro first</b> (6 slides on messy costs, marketing, risk, and capacity), then <b>Make the groups →</b>.",
+    "Click <b>Everyone's seated: open Squeeze Juice Bar →</b>. Use <b>Answer key</b> and <b>+2 minutes</b> as needed.",
+    "Building and deciding close on their own when every group is done.",
+    "Market day, then <b>Teachable moment →</b> while students reflect, then <b>Standings →</b> and <b>Mix the groups</b>.",
+    "After Round 3: <b>Final results →</b>, <b>Class results</b>, then <b>Reflections</b> to grade (or <b>Download CSV</b>)."
+   ],
+   need:["About 70 minutes with the default timers, plus 10 minutes for the intro."],
+   tip:"Round 2's demand lands at the LOW end of the range on purpose. It's the round where the careful groups win."},
  { id:"acctlive", name:"Accounting Terms Live", unit:"Accounting", href:"/accounting-live/teacher",
    who:"Everyone, one device each.", go:"Accounting Terms Live",
    learn:["Account types: asset, liability, equity, revenue, expense, and dividends.","Which statement each account goes on, and how the three statements connect.","The accounting equation and reading the numbers like an investor."],
