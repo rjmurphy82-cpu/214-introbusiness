@@ -25,6 +25,35 @@ const CONSOLE_STEPS = (name, open, close) => [
   "Open the next round. After the last one, click <b>Show final standings</b>."
 ];
 const HOW = [
+ { id:"ppoint", name:"Price Point", unit:"Accounting", href:"/price-point/teacher",
+   who:"Groups of 3 (or pairs). Mixed after Round 1 and after Round 2.", go:"Price Point",
+   learn:[
+    "Fixed vs. variable costs, and why the difference matters.",
+    "Contribution margin, break-even point (always round up), and units for a target profit.",
+    "Using break-even to make real decisions: setting a price, and choosing a fixed or variable cost plan."
+   ],
+   tell:[
+    "Everyone starts at $0. Your total is yours and follows you to every new group.",
+    "Build: sort the costs, then find contribution margin, break-even, and target profit. Right on the first check earns $200 per step for everyone in the group, then $100, then $50.",
+    "Decide: read the market research, answer the manager's question ($150), and lock in your price (and cost plan).",
+    "Market day: the month's profit or loss goes to everyone in the group. Then write your reflection."
+   ],
+   strat:[
+    "Compare break-even to the customers you expect. The gap is your profit cushion.",
+    "A higher price lowers break-even, but customers leave. Check both.",
+    "Fixed costs pay off when you're busy. Variable costs are safer when you're not sure.",
+    "Always round break-even UP."
+   ],
+   steps:[
+    "Open Price Point, pick group size and the minutes for building and deciding, then click <b>Create game</b>.",
+    "Students join with the code. Click <b>Teach the intro first</b> to walk the 7 slides, then <b>Make the groups →</b>.",
+    "Click <b>Everyone's seated: open Lube Lane Oil Change →</b>. Use <b>Answer key</b> and <b>+2 minutes</b> as needed.",
+    "Building and deciding close on their own when every group is done, or click <b>Close building now</b> / <b>Close deciding now</b>.",
+    "Market day, then <b>Teachable moment →</b>: talk through the lesson while students reflect (<b>Show 3 reflections</b> puts a few on the board, no names). Then <b>Standings →</b> and <b>Mix the groups</b>.",
+    "After Round 3: <b>Final results →</b>, <b>Class results</b>, then <b>Reflections</b> to grade (or <b>Download CSV</b>)."
+   ],
+   need:["About 65 minutes with the default timers, plus 10 minutes for the intro."],
+   tip:"Do the Intro to Managerial Accounting worksheet first. Its break-even and target profit tables are the same math as the build steps."},
  { id:"acctlive", name:"Accounting Terms Live", unit:"Accounting", href:"/accounting-live/teacher",
    who:"Everyone, one device each.", go:"Accounting Terms Live",
    learn:["Account types: asset, liability, equity, revenue, expense, and dividends.","Which statement each account goes on, and how the three statements connect.","The accounting equation and reading the numbers like an investor."],
