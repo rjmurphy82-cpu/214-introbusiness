@@ -25,6 +25,22 @@ const CONSOLE_STEPS = (name, open, close) => [
   "Open the next round. After the last one, click <b>Show final standings</b>."
 ];
 const HOW = [
+ { id:"cduel", name:"Concept Duel", unit:"Unit Review", href:"/teacher/duel-concept",
+   who:"Everyone, one device each, in pairs that change every round.", go:"Concept Duel",
+   learn:["Review of the whole unit: management, economics, marketing, and accounting.","The same questions as the Unit Review Study Guide, plus more from each part's key facts."],
+   tell:["You duel one classmate at a time. You both get the same questions in the same order.","+1 for a right answer, −1 for a wrong one.","A miss shows you the right answer and why. Read it: you can't move on until the time is up.","Only the top 8 ever show on the board. Nobody else's record is shown.","After class you can practice your 10 most missed, or play on your own against the computer."],
+   strat:["A careful right answer beats a fast wrong one: a miss costs a point AND locks your screen.","Use the review at the end to practice your 10 most missed."],
+   steps:["Open Concept Duel, pick the rounds and the time per duel, then click <b>Create game</b>.","Students open <b>Concept Duel</b> on the student site and type the code and their name. Click <b>Pair Round 1</b>.","Students find their table and opponent. Click <b>Start the duel</b>.","After each round, click the next <b>Pair Round</b> button (winners play winners, at shuffled tables).","After the last round, click <b>Most missed</b> to go over what the class missed, print the <b>Class worksheet</b> if you want it, then reveal the top of the standings."],
+   need:["About 12 to 15 minutes for 5 rounds at 90 seconds."],
+   tip:"<b>Download all records</b> saves everyone's record for your gradebook without showing it on the board."},
+ { id:"mduel", name:"Math Duel", unit:"Unit Review", href:"/teacher/duel-math",
+   who:"Everyone, one device each, in pairs that change every round. Calculators out.", go:"Math Duel",
+   learn:["Marketing math: CPM, cost per click, cost per sale, and impressions from a budget.","Financial accounting: net income, ending retained earnings, the accounting equation, and total assets.","Managerial accounting: contribution margin, break-even, target profit, and profit."],
+   tell:["You duel one classmate at a time. You both get the same problems in the same order.","Type the number. +1 for a right answer, −1 for a wrong one.","Round break-even and target profit UP to the next whole unit.","A miss shows you the worked steps. Read them: you can't move on until the time is up.","Only the top 8 ever show on the board."],
+   strat:["Write the formula first, then plug in the numbers.","A careful right answer beats a fast wrong one."],
+   steps:["Open Math Duel, pick the rounds, the time per duel, and the topics, then click <b>Create game</b>.","Students open <b>Math Duel</b> on the student site and type the code and their name. Click <b>Pair Round 1</b>.","Students find their table and opponent. Click <b>Start the duel</b>.","After each round, click the next <b>Pair Round</b> button.","After the last round, click <b>Most missed</b>, print the <b>Class worksheet</b> if you want it, then reveal the top of the standings."],
+   need:["About 20 minutes for 5 rounds at 3 minutes."],
+   tip:"Turn off a topic (for example Marketing) on the setup screen if you only want accounting practice."},
  { id:"ppoint", name:"Price Point", unit:"Accounting", href:"/price-point/teacher",
    who:"Groups of 3 (or pairs). Mixed after Round 1 and after Round 2.", go:"Price Point",
    learn:[
