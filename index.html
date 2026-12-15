@@ -60,12 +60,23 @@ window.SITE_SECTIONS = [
 ];
 // The two big groups on the hub, in the order they show. Every item has a cat that matches one of these.
 window.SITE_CATS = [
+  { id: "Unit Review", note: "Review all four units: management, economics, marketing, and accounting" },
   { id: "Accounting", note: "Financial statements, reading the books like an investor, and managerial accounting: fixed vs. variable costs, break-even, and target profit" },
   { id: "Investing", note: "Stocks, sectors, and the basic ratios investors check first" },
   { id: "Management", note: "Leadership styles, situational leadership, motivation, culture, and hiring" },
   { id: "Marketing", note: "Target marketing, ad buys, social media ads, segmentation, and brand crises" }
 ];
 window.SITE_ITEMS = [
+  { section: "live", cat: "Unit Review", topic: "Whole-unit review · 1 on 1", title: "Concept Duel", href: "/duel-concept",
+    text: "One on one duels on the Unit Review Study Guide: management, economics, marketing, and accounting. You and your opponent get the same questions. +1 right, −1 wrong, and a miss shows you why before you can move on. New opponent every round.", count: "1 on 1 · join with a code", go: "Join" },
+  { section: "live", cat: "Unit Review", topic: "Unit math · 1 on 1 · Calculators", title: "Math Duel", href: "/duel-math",
+    text: "One on one duels on the unit's math: CPM, cost per click and per sale, net income, retained earnings, the accounting equation, contribution margin, break-even, and target profit. Fresh numbers every duel. Type the answer. +1 right, −1 wrong.", count: "1 on 1 · join with a code", go: "Join" },
+  { section: "sims", cat: "Unit Review", topic: "Whole-unit review · On your own", title: "Concept Duel Solo", href: "/duel-solo?kind=concept",
+    text: "Play Concept Duel on your own against computer opponents, round after round. Then practice the 10 questions you missed most.", count: "On your own · no code", go: "Play" },
+  { section: "sims", cat: "Unit Review", topic: "Unit math · On your own", title: "Math Duel Solo", href: "/duel-solo?kind=math",
+    text: "Play Math Duel on your own against computer opponents, with fresh numbers every duel. Then practice the 10 problems you missed most.", count: "On your own · no code", go: "Play" },
+  { section: "sims", cat: "Unit Review", topic: "Practice what you missed", title: "My 10 Most Missed", href: "/duel-review?kind=concept",
+    text: "Practice the questions you missed most in Concept Duel or Math Duel, class or solo. It's saved on your device.", count: "On your own", go: "Practice" },
   { section: "live", cat: "Accounting", topic: "Managerial accounting · Groups", title: "Price Point", href: "/price-point/",
     text: "Run three businesses for a month each: an oil change shop, a boba tea bar, and a custom tee shop. Sort fixed and variable costs, find contribution margin, break-even, and target profit, then set the price and pick a cost plan. New groups twice, and your money follows you.", count: "Groups of 3 · mixed twice · join with a code", go: "Join" },
   { section: "live", cat: "Accounting", topic: "Managerial accounting · Groups · Harder", title: "Break-Even Boss", href: "/break-even-boss/",
