@@ -46,7 +46,7 @@ function home() { K.stopTick(); document.body.classList.remove("wide", "finale-o
 /* ============================================================ HOST */
 let H = null;
 async function hostSetup() {
-  const N = await K.net("ppointMock").catch(() => null); if (!N) return K.needSetup(hdr());
+  const N = await K.net("ppointMock").catch(() => null); if (!N) { K.needSetup(hdr()); app.insertAdjacentHTML("beforeend", `<div class="panel"><a class="btn" style="text-decoration:none" href="/price-point/solo">Play on my own</a></div>`); return; }
   const cfg = { size: 3, bsecs: 600, isecs: 300 };
   app.innerHTML = `${hdr()}<div class="panel wide-panel"><h2>Host a game</h2>
     <p>Group size (the game mixes the groups after Round 1 and again after Round 2):</p>
@@ -375,6 +375,7 @@ async function stuStart() {
     ME = { N, ...ctx, bk: { ...((ctx.rec && ctx.rec.bk) || {}) }, dc: { ...((ctx.rec && ctx.rec.dc) || {}) }, rf: { ...((ctx.rec && ctx.rec.rf) || {}) }, st: null, rq: null, draft: {} };
     ME.off = N.on(`games/${ctx.code}/state`, s => { if (!ME) return; if (!s) return gameGone(); ME.st = s; stuRender(); });
   } });
+  if (!ME) app.insertAdjacentHTML("beforeend", `<div class="panel"><h2>No class game right now?</h2><p>Play the same three businesses on your own, at your own pace.</p><a class="btn" style="text-decoration:none" href="/price-point/solo">Play on my own</a></div>`);
 }
 function gameGone() { K.stopTick(); if (ME && ME.off) ME.off(); ME = null; SESS.clear();
   app.innerHTML = `<div class="wait"><h2>The game has ended</h2><p>Your teacher closed this game.</p><button class="btn main" id="h">OK</button></div>`; $("#h").onclick = home; }

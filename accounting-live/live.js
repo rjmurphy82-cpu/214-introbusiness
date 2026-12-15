@@ -212,6 +212,7 @@ const hdr=()=>`<h1 class="title">Accounting Terms <span>Live.</span></h1>
   <p class="lede">${ROLE==="teacher"?"Teacher screen. Put this on the projector, create a game, and students join on their devices with the code. Six rounds on the intro to accounting (account types, which statement, key terms, how the three statements work, the accounting equation, and reading the numbers); right answers earn 600 points plus up to 400 for speed, and wrong answers cost a lot (set below), so students should never guess.":"Six quick rounds on accounting terms, run by your teacher. Right answers earn 600 points plus up to 400 more for speed. Wrong answers cost a lot of points, so never guess. If you are not sure, let the clock run out and you get 0. At the end you get a report on what to practice, and you can practice it right here."}</p>`;
 function home(){
   stopTick();KEYPICK=KEYNEXT=null;setFit(false);$("#who").hidden=true;
+  if(ROLE!=="teacher"&&/[?&]solo=1/.test(location.search))return soloStart();
   ROLE==="teacher"?hostSetup():joinForm();
 }
 
@@ -225,7 +226,7 @@ function soloStart(){
   const go=()=>{const n=nm.value.trim();if(!n){$("#er").textContent="Type your name first.";return}
     timeMult=1;SOLO={name:n,ids:buildGame(3,Math.floor(Math.random()*1e9)),seed:Math.floor(Math.random()*1e9),i:0,score:0,log:[]};
     $("#who").textContent=n;$("#who").hidden=false;soloNext()};
-  $("#go").onclick=go;nm.onkeydown=e=>{if(e.key==="Enter")go()};$("#back").onclick=home;
+  $("#go").onclick=go;nm.onkeydown=e=>{if(e.key==="Enter")go()};$("#back").onclick=()=>{history.replaceState(null,"",location.pathname);home()};
 }
 function interstitial(sk,roundNo,total,cb){
   const S=SKILLS[sk];setFit(false);
@@ -569,7 +570,9 @@ async function joinForm(){
   app.innerHTML=`${hdr()}<div class="panel" style="margin-top:0"><h2>Join a class game</h2><p>${qcode?"Code filled in. Type your name (first name and last initial).":"Type the code on the board and your name (first name and last initial)."} Kicked out or closed the page? Join again with the same name and you keep your points.</p>
     <input class="field code" id="cd" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" value="${qcode||(sv?esc(sv.code):"")}">
     <input class="field" id="nm" maxlength="24" placeholder="Jordan M." autocomplete="off" value="${sv&&(!qcode||sv.code===qcode)?esc(sv.name):""}">
-    <div class="err" id="er"></div><button class="btn main" id="go">Join</button></div>`;
+    <div class="err" id="er"></div><button class="btn main" id="go">Join</button></div>
+    <div class="panel"><h2>No class game right now?</h2><p>Practice on your own: the same rounds and questions, with a report at the end and practice for your weakest rounds.</p><button class="btn" id="solo">Practice on my own</button></div>`;
+  $("#solo").onclick=soloStart;
   rejoinBtn();(qcode&&!$("#nm").value)?$("#nm").focus():sv?$("#go").focus():$("#cd").focus();
   const go=async()=>{
     const code=$("#cd").value.trim(),name=$("#nm").value.trim();
